@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Shield - AI Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fake News Shield</h1>
+            <p class="subtitle">Hệ thống phát hiện tin giả bằng trí tuệ nhân tạo (DistilBERT & Logistic Regression)</p>
+        </header>
+
+        <section class="input-section">
+            <form method="POST">
+                <textarea name="news_text" placeholder="Dán nội dung tin tức cần kiểm tra vào đây..." required>{{ input_text }}</textarea>
+                <button type="submit" class="btn-predict">Kiểm tra ngay</button>
+            </form>
+        </section>
+
+        {% if result %}
+        <section class="results-section">
+            <!-- Logistic Regression Result -->
+            <div class="result-card">
+                <div class="model-name">Logistic Regression (ML)</div>
+                <div class="prediction-label {{ result.logistic.label.replace(' ', '.') }}">
+                    {{ result.logistic.label }}
+                </div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ result.logistic.confidence }}%"></div>
+                </div>
+                <div class="confidence-text">Độ tin cậy: {{ "%.2f"|format(result.logistic.confidence) }}%</div>
+            </div>
+
+            <!-- DistilBERT Result -->
+            <div class="result-card">
+                <div class="model-name">DistilBERT (Deep Learning)</div>
+                <div class="prediction-label {{ result.distilbert.label.replace(' ', '.') }}">
+                    {{ result.distilbert.label }}
+                </div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ result.distilbert.confidence }}%"></div>
+                </div>
+                <div class="confidence-text">Độ tin cậy: {{ "%.2f"|format(result.distilbert.confidence) }}%</div>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if not result and request.method == 'POST' %}
+        <div style="text-align: center; margin-top: 2rem; color: #ef4444;">
+            Cảnh báo: Chưa tải được mô hình. Hãy đảm bảo đã huấn luyện và copy model vào thư mục BuildWeb/models/
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

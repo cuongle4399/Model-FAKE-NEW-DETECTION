@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+
+# Project specific
+# Khong push model da train vi rat nang (DistilBERT > 200MB)
+# Models included (using Git LFS)
+# **/models/*
+!**/models/.gitkeep
+*.pkl
+*.zip
+
+# Khong push cac file du lieu (rat nang)
+Data/
+Data Train/
+Data Test/
+*.csv
+
+# Khong push cac file output tam thoi
+outputs/
+results/
+
+# System
+.DS_Store
+Thumbs.db
